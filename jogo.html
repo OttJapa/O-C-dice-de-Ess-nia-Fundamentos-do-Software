@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Forja do Mestre - Quebra-Cabeça da Classificação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos Customizados para o Tema da Forja */
+        body {
+            font-family: 'Cinzel', serif;
+            background-color: #0d0d0d;
+            background-attachment: fixed;
+            color: #d1d5db;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .game-container {
+            background-color: rgba(18, 20, 24, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 4px solid #4a4a4a;
+            border-radius: 1rem;
+        }
+        .header-title {
+            color: #ffd700; /* Dourado */
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Estilos para o Elemento Draggable (Runa) */
+        .rune-draggable {
+            cursor: grab;
+            background-color: #2c2c2e; /* Fundo da Runa */
+            border: 2px solid #a87932; /* Borda de bronze */
+            box-shadow: 0 0 5px rgba(168, 121, 50, 0.7);
+            transition: all 0.3s ease;
+        }
+        .rune-draggable:active {
+            cursor: grabbing;
+        }
+
+        /* Estilos para as Zonas de Drop (Categorias) */
+        .dropzone-category {
+            transition: all 0.2s;
+            border: 3px solid transparent; /* Inicialmente transparente */
+            min-height: 6rem; /* Garante altura para dropzone */
+        }
+        .dropzone-category.drag-over {
+            border-color: #ffd700; /* Dourado ao arrastar sobre */
+            background-color: rgba(168, 121, 50, 0.2); /* Ligeiro brilho */
+        }
+        .dropzone-category.correct-drop {
+            background-color: #14532d; /* Verde escuro */
+            border-color: #34d399; /* Verde claro brilhante */
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+        }
+        .dropzone-category.wrong-drop {
+            background-color: #551d1d; /* Vermelho escuro */
+            border-color: #ef4444; /* Vermelho claro brilhante */
+            transition: none; /* Sem transição suave para erro imediato */
+        }
+
+        /* Estilos para o Botão de Controle */
+        .action-button {
+            transition: all 0.15s ease-out;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Estilo para a lista de runas (flexível e responsiva) */
+        #runes-to-classify {
+            min-height: 100px; /* Reduzido para acomodar uma única runa */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px dashed #4a4a4a;
+            border-radius: 0.5rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                align-items: flex-start;
+                padding-top: 10px;
+            }
+            #runes-to-classify {
+                min-height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container w-full max-w-lg p-8 sm:p-10 rounded-2xl text-center">
+    
+        <header class="mb-6">
+            <h1 class="header-title text-4xl sm:text-5xl font-extrabold mb-2">A FORJA DO MESTRE</h1>
+            <p class="text-xl text-gray-400">Monte o Quebra-Cabeça da Classificação</p>
+            <hr class="border-t-2 border-yellow-700 mt-4 mx-auto w-3/4">
+            <!-- Linha de Status de Pontuação e Requisito -->
+            <div class="flex justify-between items-center mt-3 px-2">
+                <p id="score-display" class="text-base italic text-yellow-300">Runas Classificadas: 0 / 0</p>
+                <p id="required-score-info" class="text-sm italic text-red-400 font-bold">Maestria Total: 10 Runas</p>
+            </div>
+        </header>
+
+        <!-- Área de Feedback -->
+        <div id="feedback-message" class="min-h-12 text-center mb-4 text-base italic text-gray-400">
+            Pressione "Iniciar a Forja" para revelar os conceitos.
+        </div>
+
+        <!-- Botões de Categorias (Drop Zones) - MOVIDO PARA CIMA -->
+        <h2 class="text-2xl text-yellow-500 mb-2 mt-4">Altares da Categoria</h2>
+        <div id="category-buttons" class="grid grid-cols-2 gap-4 mb-8">
+            <button id="category-software" class="action-button py-3 px-3 bg-gray-800 border-2 border-yellow-500 hover:bg-gray-700 rounded-lg text-yellow-300 uppercase dropzone-category" data-category="Software">
+                Software (Lógica)
+                <div class="text-sm text-gray-400 mt-1" data-classified-count>0</div>
+            </button>
+            <button id="category-hardware" class="action-button py-3 px-3 bg-gray-800 border-2 border-yellow-500 hover:bg-gray-700 rounded-lg text-yellow-300 uppercase dropzone-category" data-category="Hardware">
+                Hardware (Físico)
+                <div class="text-sm text-gray-400 mt-1" data-classified-count>0</div>
+            </button>
+            <button id="category-sistema" class="action-button py-3 px-3 bg-gray-800 border-2 border-yellow-500 hover:bg-gray-700 rounded-lg text-yellow-300 uppercase dropzone-category" data-category="Sistema">
+                Sistema (Base)
+                <div class="text-sm text-gray-400 mt-1" data-classified-count>0</div>
+            </button>
+            <button id="category-aplicativo" class="action-button py-3 px-3 bg-gray-800 border-2 border-yellow-500 hover:bg-gray-700 rounded-lg text-yellow-300 uppercase dropzone-category" data-category="Aplicativo">
+                Aplicativo (Usuário)
+                <div class="text-sm text-gray-400 mt-1" data-classified-count>0</div>
+            </button>
+        </div>
+
+        <!-- Área de Exibição das Runas (Draggable Items) - MOVIDO PARA BAIXO -->
+        <h2 class="text-2xl text-yellow-500 mb-2 mt-4">Runa Atual</h2>
+        <div id="runes-to-classify" class="mb-8">
+            <!-- A runa atual será inserida aqui via JavaScript -->
+        </div>
+        
+        <!-- Botões de Controle do Jogo -->
+        <div id="control-area">
+            <button id="start-button" class="w-full py-3 bg-red-700 border-2 border-red-500 hover:bg-red-600 rounded-lg text-white action-button uppercase tracking-widest">
+                &#9876; Iniciar a Forja
+            </button>
+        </div>
+
+        <!-- Link para o Próximo Desafio (Inicialmente Oculto) -->
+        <div id="quiz-link-container" class="mt-4 hidden">
+            <a href="quiz.html" class="block w-full py-3 bg-green-700 border-2 border-green-500 hover:bg-green-600 rounded-lg text-white action-button uppercase tracking-widest text-center no-underline">
+                Ir para o Quiz de Maestria &rarr;
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Dados do Jogo ---
+            const RUNAS_DATA = [
+                { concept: "A Ordem Lógica (O Código)", answer: "Software", hint: "É a parte que não pode ser tocada, a mente da máquina." },
+                { concept: "O Castelo de Pedra (Físico)", answer: "Hardware", hint: "São os componentes que você pode ver e tocar." },
+                { concept: "Instruções e Dados", answer: "Software", hint: "É a informação e o conjunto de regras que guiam o sistema." },
+                { concept: "A Memória RAM (O Cristal de Dados)", answer: "Hardware", hint: "É um chip físico que armazena dados temporariamente." },
+                { concept: "O Mestre Coordenador (S.O.)", answer: "Sistema", hint: "Ele gerencia os recursos do computador e permite que outros programas funcionem." },
+                { concept: "O Editor de Textos", answer: "Aplicativo", hint: "Programa feito para o usuário realizar uma tarefa específica (escrever)." },
+                { concept: "O Antivírus (O Guarda de Utilitários)", answer: "Sistema", hint: "É um software Utilitário, essencial para a manutenção e funcionamento base do sistema." },
+                { concept: "O Navegador de Internet", answer: "Aplicativo", hint: "Programa que permite ao usuário interagir com a internet para um fim específico." },
+                { concept: "O Processador (O Cérebro da Máquina)", answer: "Hardware", hint: "O componente que executa as instruções." },
+                { concept: "O Driver (O Tradutor)", answer: "Sistema", hint: "Software que permite ao sistema operacional interagir com o hardware." }
+            ];
+
+            // --- Estado Global do Jogo ---
+            const AppState = {
+                runas: [], // Contém os objetos de runa ativos com seus IDs
+                classifiedCount: 0,
+                gameActive: false,
+                categoryCounts: {},
+                currentRuneIndex: -1 // Adicionado: índice da runa sendo exibida
+            };
+
+            // --- Referências DOM (Elementos) ---
+            const DOM = {
+                runesToClassify: document.getElementById('runes-to-classify'),
+                feedbackMessage: document.getElementById('feedback-message'),
+                scoreDisplay: document.getElementById('score-display'),
+                requiredScoreInfo: document.getElementById('required-score-info'),
+                startButton: document.getElementById('start-button'),
+                categoryDropzones: document.querySelectorAll('.dropzone-category'),
+                quizLinkContainer: document.getElementById('quiz-link-container'), // Adicionado
+                controlArea: document.getElementById('control-area') // Adicionado
+            };
+
+            // --- Funções Utilitárias ---
+
+            /** Embaralha um array (Algoritmo de Fisher-Yates). */
+            const shuffleArray = (array) => {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            };
+
+            /** Atualiza a contagem de runas classificadas na UI. */
+            const updateScoreUI = () => {
+                DOM.scoreDisplay.textContent = `Runas Classificadas: ${AppState.classifiedCount} / ${RUNAS_DATA.length}`;
+                DOM.requiredScoreInfo.classList.toggle('text-green-400', AppState.classifiedCount === RUNAS_DATA.length);
+                DOM.requiredScoreInfo.classList.toggle('text-red-400', AppState.classifiedCount < RUNAS_DATA.length);
+            };
+
+            /** Atualiza a contagem de runas dentro de uma categoria específica. */
+            const updateCategoryCounts = (category, increment) => {
+                AppState.categoryCounts[category] = (AppState.categoryCounts[category] || 0) + increment;
+                
+                // Atualiza a exibição da contagem na dropzone
+                DOM.categoryDropzones.forEach(zone => {
+                    if (zone.dataset.category === category) {
+                        const countEl = zone.querySelector('[data-classified-count]');
+                        if (countEl) {
+                            countEl.textContent = AppState.categoryCounts[category];
+                        }
+                    }
+                });
+            };
+
+            // --- Funções de Criação de Elementos ---
+
+            /** Prepara o array de runas embaralhando-o e configurando IDs. */
+            const prepareRunes = () => {
+                // Mapeia, atribui ID e embaralha o array de runas
+                AppState.runas = shuffleArray([...RUNAS_DATA]).map((rune, index) => ({
+                    ...rune,
+                    id: `rune-${index}`
+                }));
+                
+                // Reseta o contador visual de categorias
+                DOM.categoryDropzones.forEach(zone => {
+                    const countEl = zone.querySelector('[data-classified-count]');
+                    if (countEl) {
+                        countEl.textContent = 0;
+                    }
+                });
+            };
+            
+            /** Exibe a runa atual na área de classificação. */
+            const displayCurrentRune = () => {
+                DOM.runesToClassify.innerHTML = ''; // Limpa o container
+                
+                const rune = AppState.runas[AppState.currentRuneIndex];
+                
+                if (rune) {
+                    const runeElement = document.createElement('div');
+                    runeElement.id = rune.id;
+                    // Classes para a runa única: centralizada, tamanho maior, destaque
+                    runeElement.className = 'rune-draggable p-4 text-xl font-bold rounded-lg shadow-md w-11/12 max-w-xs mx-auto text-center'; 
+                    runeElement.textContent = rune.concept;
+                    
+                    runeElement.setAttribute('draggable', true);
+                    runeElement.addEventListener('dragstart', handleDragStart);
+                    
+                    DOM.runesToClassify.appendChild(runeElement);
+                }
+            };
+
+            // --- Funções de Drag and Drop (Manipuladores de Eventos) ---
+
+            const handleDragStart = (event) => {
+                if (!AppState.gameActive) {
+                    event.preventDefault();
+                    return;
+                }
+                event.dataTransfer.setData("text/plain", event.target.id);
+                event.target.classList.add('opacity-50');
+                
+                DOM.feedbackMessage.textContent = `Arraste "${event.target.textContent}" para a Categoria correta!`;
+                DOM.feedbackMessage.className = "min-h-12 text-center mb-4 text-base italic text-gray-400";
+            };
+
+            const handleDragOver = (event) => {
+                event.preventDefault(); // Necessário para permitir o drop
+            };
+            
+            const handleDragEnter = (element) => {
+                if (AppState.gameActive) {
+                    element.classList.add('drag-over');
+                }
+            };
+            
+            const handleDragLeave = (element) => {
+                element.classList.remove('drag-over');
+            };
+
+            const handleDrop = (event, dropzone) => {
+                event.preventDefault();
+                dropzone.classList.remove('drag-over');
+                
+                if (!AppState.gameActive) return;
+
+                const runeId = event.dataTransfer.getData("text/plain");
+                const draggedElement = document.getElementById(runeId);
+                const targetCategory = dropzone.dataset.category;
+                
+                // Busca os dados da runa pelo ID, que é o ID da runa atual
+                const runeData = AppState.runas.find(r => r.id === runeId);
+
+                // Remove a opacidade do elemento que estava sendo arrastado
+                if (draggedElement) {
+                    draggedElement.classList.remove('opacity-50');
+                }
+
+                if (!runeData) {
+                    console.error("Runa de dados não encontrada.");
+                    return;
+                }
+
+                const isCorrect = runeData.answer === targetCategory;
+
+                if (isCorrect) {
+                    AppState.classifiedCount++;
+                    updateScoreUI();
+                    updateCategoryCounts(targetCategory, 1);
+                    
+                    // Feedback visual e remoção de drag
+                    if (draggedElement) {
+                        // Move e estiliza a runa para dentro da dropzone
+                        dropzone.appendChild(draggedElement);
+                        // Novo estilo para a runa classificada (menor, centralizada)
+                        draggedElement.className = 'rune-draggable correct-drop mt-2 p-2 text-xs font-normal rounded-lg w-11/12 mx-auto'; 
+                        draggedElement.style.cursor = 'default';
+                        draggedElement.removeAttribute('draggable');
+                        draggedElement.removeEventListener('dragstart', handleDragStart);
+                    }
+
+                    DOM.feedbackMessage.innerHTML = `SUCESSO! **${runeData.concept}** foi classificada corretamente como ${targetCategory}.`;
+                    DOM.feedbackMessage.className = "min-h-12 text-center mb-4 text-base font-bold text-green-400";
+                    
+                    // Lógica para a próxima runa
+                    if (AppState.currentRuneIndex < AppState.runas.length - 1) {
+                        AppState.currentRuneIndex++;
+                        displayCurrentRune(); // Mostra a próxima runa
+                    } else {
+                        endGame(); // Fim do jogo
+                    }
+
+                } else {
+                    // Feedback de erro e efeito visual de erro
+                    DOM.feedbackMessage.innerHTML = `ERRO! **${runeData.concept}** pertence a ${runeData.answer}. Dica: ${runeData.hint}`;
+                    DOM.feedbackMessage.className = "min-h-12 text-center mb-4 text-base font-bold text-red-400";
+
+                    // Efeito visual de erro temporário na dropzone
+                    dropzone.classList.add('wrong-drop');
+                    setTimeout(() => {
+                        dropzone.classList.remove('wrong-drop');
+                    }, 500);
+                }
+            };
+
+            // --- Funções de Controle do Jogo ---
+
+            const startGame = () => {
+                AppState.gameActive = true;
+                AppState.classifiedCount = 0;
+                AppState.currentRuneIndex = 0; // Inicia na primeira runa
+                
+                // Reseta a contagem de categorias no estado e UI
+                Object.keys(AppState.categoryCounts).forEach(key => AppState.categoryCounts[key] = 0);
+                
+                prepareRunes(); // Prepara os dados das runas
+                displayCurrentRune(); // Exibe a primeira runa
+
+                // Reseta feedback e score
+                DOM.feedbackMessage.textContent = "Arraste e solte a runa na categoria correta.";
+                DOM.feedbackMessage.className = "min-h-12 text-center mb-4 text-base italic text-gray-400";
+                updateScoreUI();
+                
+                // Esconde o link do Quiz e mostra o botão de Start
+                DOM.quizLinkContainer.classList.add('hidden');
+                DOM.controlArea.classList.remove('hidden');
+
+                // Atualiza Botão de Início
+                DOM.startButton.textContent = "FORJA EM ANDAMENTO...";
+                DOM.startButton.classList.replace('bg-red-700', 'bg-yellow-700');
+                DOM.startButton.classList.replace('border-red-500', 'border-yellow-500');
+                DOM.startButton.disabled = true;
+
+                // Limpa o feedback visual das dropzones
+                DOM.categoryDropzones.forEach(zone => zone.classList.remove('correct-drop', 'wrong-drop'));
+            };
+
+            const endGame = () => {
+                AppState.gameActive = false;
+                
+                // Esconde o botão de Recomeçar (Start Button)
+                DOM.controlArea.classList.add('hidden'); 
+                
+                // Mostra o link para o Quiz
+                DOM.quizLinkContainer.classList.remove('hidden');
+
+                // Feedback final
+                const finalMessage = `MAESTRIA COMPLETA! Todas as ${RUNAS_DATA.length} runas foram classificadas.`;
+
+                DOM.runesToClassify.innerHTML = ''; // Limpa a área de runas pendentes
+                DOM.feedbackMessage.innerHTML = `<div class="final-message bg-green-900 border-green-500 border-2 p-3 rounded-lg">${finalMessage}</div>`;
+                DOM.feedbackMessage.className = "min-h-12 text-center mb-4 text-lg text-green-300";
+
+                // Adiciona brilho final às dropzones
+                DOM.categoryDropzones.forEach(zone => zone.classList.add('correct-drop'));
+            };
+
+            // --- Inicialização (Configura Ouvintes de Evento) ---
+            const init = () => {
+                updateScoreUI();
+                
+                // 1. Ouvinte para o botão de início
+                DOM.startButton.addEventListener('click', startGame);
+
+                // 2. Ouvintes de evento de arrastar/soltar nas dropzones
+                DOM.categoryDropzones.forEach(dropzone => {
+                    // Previne o comportamento padrão e permite a soltura
+                    dropzone.addEventListener('dragover', handleDragOver);
+                    
+                    // Altera o visual da zona ao entrar/sair
+                    dropzone.addEventListener('dragenter', () => handleDragEnter(dropzone));
+                    dropzone.addEventListener('dragleave', () => handleDragLeave(dropzone));
+                    
+                    // Lógica principal de soltura
+                    dropzone.addEventListener('drop', (e) => handleDrop(e, dropzone));
+                });
+            };
+
+            init();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Códice de Essênia: Fundamentos do Software</title>
+    <!-- Carrega Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte para um toque medieval/épico */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600&display=swap');
+        
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Estilo do container principal para o tema dark/medieval */
+        .codex-container {
+            background-color: #1a1a1a; /* Cinza bem escuro, quase preto */
+            border: 4px solid #a18830; /* Borda dourada/bronze */
+            box-shadow: 0 0 30px rgba(161, 136, 48, 0.4); /* Brilho dourado */
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+        }
+
+        /* Estilo de título temático */
+        .codex-title {
+            color: #a18830; /* Cor de ouro velho */
+            text-shadow: 2px 2px 4px #000;
+            border-bottom: 2px solid #a18830;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilo de subtítulo temático */
+        .codex-subtitle {
+            color: #ccc; /* Cinza claro para subtítulos */
+            border-left: 5px solid #a18830;
+            padding-left: 1rem;
+        }
+        
+        /* Imagem de placeholder adaptada ao tema */
+        .codex-image {
+            border: 1px solid #a18830;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-inter min-h-screen p-4">
+
+    <!-- Botões de Navegação (Fixo no Topo para Acesso Rápido) -->
+    <div class="flex justify-center space-x-4 mb-6 sticky top-0 bg-gray-900 z-10 p-3 shadow-lg">
+        <a href="index.html" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg shadow-xl transition duration-300 transform hover:scale-105 border-2 border-red-900 font-cinzel text-sm md:text-base">
+            &#9876; Menu Principal
+        </a>
+        
+        
+    </div>
+
+    <!-- Container Principal do Códice (Conteúdo) -->
+    <div class="codex-container rounded-lg">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-cinzel font-black codex-title uppercase">
+                O Códice de Essênia
+            </h1>
+            <p class="text-lg md:text-xl text-amber-500 mt-2 font-cinzel">
+                Os Conceitos Fundamentais do Software
+            </p>
+        </header>
+
+        <!-- Seção 1: O Que É Software? -->
+        <section class="mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold font-cinzel codex-subtitle mb-4">
+                O Espírito da Máquina: Software vs Hardware
+            </h2>
+            
+            <div class="md:flex md:space-x-8 items-start">
+                <div class="md:w-2/3">
+                    <p class="text-base md:text-lg leading-relaxed mb-4">
+                        O **Software** é a parte **lógica** e **intocável** do computador. É o conjunto de ordens e instruções que dão propósito ao **Hardware**, a parte física e tocável.
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed mb-4">
+                        Se o **Hardware** é o **Corpo** (o músculo, a memória, o cérebro físico), o **Software** é o **Pensamento** (a ideia, a ordem, o plano). O Hardware, por si só, é inerte; o Software é o espírito que comanda o corpo.
+                    </p>
+                    <div class="p-3 bg-gray-800 rounded-md border border-gray-700 mt-4">
+                        <h3 class="text-lg font-bold text-amber-400">Especificação - O Centro de Comando</h3>
+                        <p class="text-sm text-gray-400">
+                            A Unidade Central de Processamento (**CPU**, o cérebro) e a Memória RAM são partes cruciais do Hardware. Elas são responsáveis por **ler** e **executar** as instruções fornecidas pelo Software, realizando os cálculos e armazenando os dados temporariamente.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/3 mt-4 md:mt-0">
+                    <img src="https://static.todamateria.com.br/upload/ha/rd/hardware-e-software-og.jpg?class=ogImageRectangle" alt="Diagrama Conceitual de Software e Hardware" class="codex-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Tipos de Software (Os Três Reinos) -->
+        <section class="mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold font-cinzel codex-subtitle mb-6">
+                Os Três Reinos da Lógica
+            </h2>
+
+            <div class="space-y-8">
+                
+                <!-- Reino 1: Software de Sistema -->
+                <article class="p-5 bg-[#262626] rounded-md border border-gray-700 shadow-inner">
+                    <div class="md:flex md:space-x-6 items-center">
+                        <div class="md:w-2/3">
+                            <h3 class="text-xl font-cinzel text-amber-500 mb-2">
+                                1. A Guarda Real (Software de Sistema)
+                            </h3>
+                            <p class="mb-2">
+                                É o **alicerce** de todo o domínio. Este software gerencia e controla os recursos fundamentais do hardware, atuando como o intermediário.
+                            </p>
+                            <ul class="list-disc list-inside ml-4 text-sm text-gray-400 space-y-1">
+                                <li>**Função:** Intermediar a comunicação entre o usuário/aplicativos e o hardware.</li>
+                                <li>**Exemplos:** Os **Sistemas Operacionais (SO)**, como Windows, macOS, Android.</li>
+                                <li>**Especificação: Drivers:** São pequenos softwares de sistema essenciais. Eles agem como **tradutores** específicos, permitindo que o SO saiba como interagir com peças específicas do Hardware (como a placa de vídeo ou a impressora).</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/3 mt-4 md:mt-0">
+                            <img src="https://blog.casadodesenvolvedor.com.br/wp-content/uploads/2023/12/image3.png" alt="Representação de um Sistema Operacional" class="codex-image">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Reino 2: Software Aplicativo -->
+                <article class="p-5 bg-[#262626] rounded-md border border-gray-700 shadow-inner">
+                    <h3 class="text-xl font-cinzel text-amber-500 mb-2">
+                        2. Os Ofícios e Guildas (Software Aplicativo)
+                    </h3>
+                    <p class="mb-2">
+                        São as **ferramentas especializadas** criadas para cumprir tarefas específicas do usuário final. Eles dependem totalmente do Software de Sistema para funcionar.
+                    </p>
+                    <ul class="list-disc list-inside ml-4 text-sm text-gray-400 space-y-1">
+                        <li>**Função:** Realizar atividades de interesse do usuário (escrever, jogar, calcular, comunicar).</li>
+                        <li>**Exemplos:** Processadores de texto (Word), navegadores (Chrome), editores de vídeo e jogos.</li>
+                        <li>**Especificação: Frameworks:** Muitos aplicativos modernos usam "frameworks" (estruturas de trabalho) que fornecem um conjunto de regras e ferramentas prontas, agilizando a construção de novas guildas.</li>
+                    </ul>
+                </article>
+
+                <!-- Reino 3: Software Utilitário -->
+                <article class="p-5 bg-[#262626] rounded-md border border-gray-700 shadow-inner">
+                    <h3 class="text-xl font-cinzel text-amber-500 mb-2">
+                        3. Os Mestres de Obras e Curandeiros (Software Utilitário)
+                    </h3>
+                    <p class="mb-2">
+                        Atuam para **manter a ordem, reparar danos e otimizar a eficiência** do reino. Embora sejam ferramentas do usuário, seu foco é o sistema, e não a criação de conteúdo.
+                    </p>
+                    <ul class="list-disc list-inside ml-4 text-sm text-gray-400 space-y-1">
+                        <li>**Função:** Manutenção, otimização e proteção do sistema.</li>
+                        <li>**Exemplos:** Antivírus, ferramentas de backup, compactadores de arquivo (WinZip) e limpadores de disco.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Seção 3: Linguagens de Programação -->
+        <section class="mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold font-cinzel codex-subtitle mb-6">
+                As Runas Antigas e seus Níveis
+            </h2>
+
+            <div class="md:flex md:space-x-8 items-start">
+                <div class="md:w-2/3">
+                    <h3 class="text-xl font-cinzel text-amber-500 mb-3">Conceito Básico</h3>
+                    <p class="text-base md:text-lg leading-relaxed mb-4">
+                        As **Linguagens de Programação** são as Runas Antigas, o conjunto de símbolos e regras formais que permite aos magos (programadores) escreverem os feitiços (o código) que a máquina pode conjurar.
+                    </p>
+                    <div class="p-3 bg-gray-800 rounded-md border border-gray-700 mt-4 mb-6">
+                        <h3 class="text-lg font-bold text-amber-400">Especificação - O Tradutor</h3>
+                        <p class="text-sm text-gray-400">
+                            Códigos de Alto Nível (como Python ou C#) são escritos em linguagem próxima à humana. Para que o Hardware entenda, é necessário um **Compilador** (que traduz tudo de uma vez) ou um **Interpretador** (que traduz linha por linha durante a execução). Sem esse "tradutor", a máquina não entende o feitiço.
+                        </p>
+                    </div>
+
+                    <!-- Tabela Estilizada -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse border border-[#a18830]">
+                            <thead>
+                                <tr class="bg-[#333333] text-amber-300 font-cinzel uppercase">
+                                    <th class="p-3 border-b border-[#a18830]">Nível</th>
+                                    <th class="p-3 border-b border-[#a18830]">Características</th>
+                                    <th class="p-3 border-b border-[#a18830]">Exemplos de Runas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-800 hover:bg-gray-700 transition duration-150">
+                                    <td class="p-3 border-b border-gray-700 font-bold">Baixo Nível</td>
+                                    <td class="p-3 border-b border-gray-700">Próximas do hardware (0s e 1s), difícil para humanos, mas dão controle total.</td>
+                                    <td class="p-3 border-b border-gray-700">Linguagem de Máquina (Binário) e Assembly.</td>
+                                </tr>
+                                <tr class="bg-gray-800 hover:bg-gray-700 transition duration-150">
+                                    <td class="p-3 border-b border-gray-700 font-bold">Alto Nível</td>
+                                    <td class="p-3 border-b border-gray-700">Próximas da língua humana, fáceis de usar. Necessitam de um tradutor (Compilador/Interpretador).</td>
+                                    <td class="p-3 border-b border-gray-700">Python, Java, JavaScript, C#.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="md:w-1/3 mt-6 md:mt-0">
+                    <img src="https://universidadedatecnologia.com.br/wp-content/uploads/2017/12/Principais-linguagens-2.jpg" alt="Representação de um Código Antigo" class="codex-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Distinção -->
+        <section>
+            <h2 class="text-2xl md:text-3xl font-bold font-cinzel codex-subtitle mb-6">
+                O Juramento de Interdependência
+            </h2>
+            <p class="text-base md:text-lg leading-relaxed mb-6">
+                Software e Hardware são interdependentes, ligados por um juramento. O hardware executa os comandos; o software dita quais comandos, quando e como.
+            </p>
+            
+            <!-- Tabela de Distinção -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse border border-[#a18830]">
+                    <thead>
+                        <tr class="bg-[#333333] text-amber-300 font-cinzel uppercase">
+                            <th class="p-3 border-b border-[#a18830]">Característica</th>
+                            <th class="p-3 border-b border-[#a18830]">Hardware (O Corpo)</th>
+                            <th class="p-3 border-b border-[#a18830]">Software (O Comando)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-gray-800 hover:bg-gray-700 transition duration-150">
+                            <td class="p-3 border-b border-gray-700 font-bold">Natureza</td>
+                            <td class="p-3 border-b border-gray-700">Físico, Tangível (Você pode tocar)</td>
+                            <td class="p-3 border-b border-gray-700">Lógico, Intangível (Você não pode tocar)</td>
+                        </tr>
+                        <tr class="bg-gray-800 hover:bg-gray-700 transition duration-150">
+                            <td class="p-3 border-b border-gray-700 font-bold">Função</td>
+                            <td class="p-3 border-b border-gray-700">Executar fisicamente as instruções.</td>
+                            <td class="p-3 border-b border-gray-700">Fornecer a lógica, regras e instruções.</td>
+                        </tr>
+                        <tr class="bg-gray-800 hover:bg-gray-700 transition duration-150">
+                            <td class="p-3 border-b border-gray-700 font-bold">Dano</td>
+                            <td class="p-3 border-b border-gray-700">Quebra física (Ex: Monitor trincado).</td>
+                            <td class="p-3 border-b border-gray-700">Danos lógicos (Ex: Vírus, arquivo corrompido).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="text-center mt-10 pt-6 border-t border-gray-700">
+             <a href="jogo.html" class="px-6 py-3 bg-yellow-700 hover:bg-yellow-800 text-black font-bold rounded-lg shadow-xl transition duration-300 transform hover:scale-105 border-2 border-yellow-900 font-cinzel text-sm md:text-base">
+            &#9873; A Forja do Mestre (Jogo)
+        </a>
+        </footer>
+        
+
+    </div>
+</body>
+</html>

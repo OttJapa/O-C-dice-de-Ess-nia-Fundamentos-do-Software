@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Grande Teste da Cidadela - Quiz de Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos baseados no index.html e jogo.html para consistência temática */
+        body {
+            font-family: 'Cinzel', serif;
+            background-color: #0d0d0d;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #d1d5db;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .quiz-container {
+            background-color: rgba(29, 30, 32, 0.95);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid #a87932; /* Gold/Bronze Border */
+        }
+        .header-title {
+            color: #ffc107; /* Gold */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        .question-card {
+            min-height: 250px; /* Garante altura mínima para boa visualização */
+        }
+        .option-label {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .option-label:hover {
+            background-color: rgba(168, 121, 50, 0.2);
+        }
+        .explanation-box {
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container w-full max-w-3xl p-6 sm:p-10 rounded-xl text-center">
+
+        <header class="mb-6">
+            <h1 class="header-title text-3xl sm:text-4xl font-bold mb-2">O Grande Teste da Cidadela</h1>
+            <p class="text-lg text-gray-400">Prove sua sapiência sobre a Ordem Lógica do Reino!</p>
+            <hr class="border-t-2 border-yellow-700 mt-4 mx-auto w-1/3">
+        </header>
+
+        <!-- Área Principal do Quiz -->
+        <div id="quiz-area" class="question-card text-left p-4 rounded-lg border border-gray-700 bg-gray-900/50">
+            <!-- Conteúdo injetado por JS -->
+            <p class="text-center text-xl text-yellow-500 mt-20">Preparando as perguntas...</p>
+        </div>
+
+        <!-- Botões de Navegação -->
+        <div class="mt-8 flex justify-between gap-4">
+            <button id="next-button" onclick="goToNextQuestion()" class="flex-1 py-3 bg-yellow-700 hover:bg-yellow-600 rounded-lg text-black font-bold transition duration-300 shadow-xl uppercase tracking-wider" style="display:none;">
+                Próxima Pergunta
+            </button>
+            <button id="submit-button" onclick="submitAnswer()" class="flex-1 py-3 bg-green-700 hover:bg-green-600 rounded-lg text-white font-bold transition duration-300 shadow-xl uppercase tracking-wider">
+                Responder
+            </button>
+        </div>
+
+        <!-- Botão de Retorno -->
+        <a href="index.html" class="mt-4 inline-block w-full py-3 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-bold transition duration-300 shadow-md uppercase tracking-wider">
+            Voltar ao Menu Principal
+        </a>
+    </div>
+
+    <script>
+        // --- Dados do Quiz: Perguntas, Respostas e Explicações ---
+        const quizData = [
+            {
+                q: "Se o **Dragão** é o **Hardware** (estrutura física), o que seria o **Software** na analogia?",
+                options: ["A Armadura do Cavaleiro", "O Fogo do Dragão (A Ordem Lógica)", "As Pedras do Castelo", "O Estábulo"],
+                answer: "O Fogo do Dragão (A Ordem Lógica)",
+                explanation: "O Software é a parte lógica do computador. Assim como o fogo não é o dragão, mas a ordem ou capacidade lógica que ele manifesta, o Software é a instrução que dá vida ao Hardware."
+            },
+            {
+                q: "Qual tipo de Software é o **Sistema Operacional** (ex: Windows, macOS), que gerencia a fortaleza inteira?",
+                options: ["Software Aplicativo (Ferramenta do Mestre)", "Software Utilitário (A Patrulha da Noite)", "Software Básico / De Sistema (A Mão do Rei)", "Linguagem de Alto Nível"],
+                answer: "Software Básico / De Sistema (A Mão do Rei)",
+                explanation: "O Software Básico ou de Sistema (S.O.) é o alicerce. Ele gerencia o Hardware e permite que todos os outros softwares funcionem, atuando como o principal coordenador do reino."
+            },
+            {
+                q: "Um **Editor de Imagens** usado pelo Mestre para desenhar mapas é um exemplo de qual tipo de software?",
+                options: ["Software Utilitário", "Software Básico", "Software de Sistema", "Software Aplicativo (Ferramenta do Mestre)"],
+                answer: "Software Aplicativo (Ferramenta do Mestre)",
+                explanation: "Softwares Aplicativos são programas criados para resolver tarefas específicas para o usuário final, como escrever, desenhar, navegar ou jogar."
+            },
+            {
+                q: "O **Antivírus**, que protege o reino contra espiões e doenças lógicas, se encaixa em qual categoria de software?",
+                options: ["Software Aplicativo", "Software Utilitário (A Patrulha da Noite)", "Software Básico", "Linguagem de Baixo Nível"],
+                answer: "Software Utilitário (A Patrulha da Noite)",
+                explanation: "Softwares Utilitários são desenhados para manutenção, proteção e otimização do sistema (Hardware e Software Básico), mas não para tarefas diretas do usuário."
+            },
+            {
+                q: "Qual nível de linguagem de programação é mais fácil para os humanos (como **Python** ou **Java**) porque se assemelha à linguagem natural?",
+                options: ["Linguagem de Baixo Nível", "Linguagem de Médio Nível", "Linguagem de Alto Nível (A Fala da Nobreza)", "Linguagem de Máquina"],
+                answer: "Linguagem de Alto Nível (A Fala da Nobreza)",
+                explanation: "Linguagens de Alto Nível são mais próximas da linguagem humana e mais distantes do Hardware, facilitando a escrita e a leitura por parte do programador."
+            },
+            {
+                q: "A Linguagem que lida diretamente com os códigos binários (0s e 1s) e os registros da máquina é de:",
+                options: ["Alto Nível", "Nível Médio", "Baixo Nível (Os Sinais dos Corvos)", "Linguagem Interpretada"],
+                answer: "Baixo Nível (Os Sinais dos Corvos)",
+                explanation: "Linguagens de Baixo Nível (como Linguagem de Máquina ou Assembly) são extremamente próximas do Hardware, sendo complexas para humanos, mas executadas de forma muito rápida pelo computador."
+            },
+            {
+                q: "No contexto de Hardware, qual das opções **NÃO** é um componente físico?",
+                options: ["Mouse", "CPU (Unidade Central de Processamento)", "Um Decreto Real (O Código)", "Placa-Mãe"],
+                answer: "Um Decreto Real (O Código)",
+                explanation: "Decretos Reais ou Códigos são Software (lógica e instruções), enquanto os demais são componentes físicos, que podem ser tocados (Hardware)."
+            },
+            {
+                q: "Qual é o principal benefício da **Containerização** (Docker/Carruagem de Guerra) aprendida na 'Guerra dos Contêineres'?",
+                options: ["Aumentar a velocidade da internet", "Garantir que o software funcione em qualquer ambiente", "Diminuir o consumo de energia", "Apenas proteger contra vírus"],
+                answer: "Garantir que o software funcione em qualquer ambiente",
+                explanation: "O contêiner empacota o software com todas as suas dependências (bibliotecas, configurações), garantindo que ele seja portátil e funcione de forma consistente em diferentes servidores/reinos."
+            },
+            {
+                q: "Se um Software Aplicativo precisa de uma **biblioteca** (um livro de regras auxiliares), qual outro software deve garantir que essa biblioteca seja carregada na memória?",
+                options: ["Software Aplicativo", "Software Utilitário", "Software Básico (Sistema Operacional)", "Linguagem de Programação"],
+                answer: "Software Básico (Sistema Operacional)",
+                explanation: "O Sistema Operacional é responsável por gerenciar recursos, incluindo a memória e o carregamento de arquivos e bibliotecas necessários para a execução dos aplicativos."
+            },
+            {
+                q: "Qual software tem o objetivo de realizar **tarefas de manutenção** (como limpar o disco ou organizar arquivos) e não de criar conteúdo?",
+                options: ["Software Aplicativo", "Software Básico", "Software Utilitário", "Software Gráfico"],
+                answer: "Software Utilitário",
+                explanation: "Softwares Utilitários são ferramentas de suporte focadas na saúde e performance do sistema, como desfragmentação, limpeza de disco e varredura de segurança."
+            }
+        ];
+
+        // --- Variáveis de Estado ---
+        let currentQuestionIndex = 0;
+        let totalScore = 0;
+        let answered = false;
+
+        // --- Elementos DOM ---
+        const quizArea = document.getElementById('quiz-area');
+        const nextButton = document.getElementById('next-button');
+        const submitButton = document.getElementById('submit-button');
+        const returnButton = document.querySelector('a[href="index.html"]');
+
+        // --- Funções Principais ---
+
+        function displayQuestion(index) {
+            const data = quizData[index];
+            answered = false;
+            
+            // Esconde/Mostra botões
+            nextButton.style.display = 'none';
+            submitButton.style.display = 'block';
+            
+            // Gera o HTML da pergunta
+            quizArea.innerHTML = `
+                <p class="text-sm italic text-yellow-500 mb-2">Pergunta ${index + 1} de ${quizData.length}</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mb-4">${data.q}</h3>
+                <div id="options-container" class="space-y-3">
+                    ${data.options.map((option, i) => `
+                        <label class="option-label flex items-center p-3 rounded-lg border border-gray-600">
+                            <input type="radio" name="quiz-option" value="${option}" class="mr-3 accent-yellow-500 transform scale-125" ${answered ? 'disabled' : ''}>
+                            <span class="text-gray-300">${option}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div id="feedback-explanation" class="mt-4 p-4 rounded-lg bg-gray-800 explanation-box" style="display:none;">
+                    <!-- Feedback e explicação serão injetados aqui -->
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            if (answered) return; // Não permite submeter duas vezes
+
+            const optionsContainer = document.getElementById('options-container');
+            const selectedOption = optionsContainer.querySelector('input[name="quiz-option"]:checked');
+            const data = quizData[currentQuestionIndex];
+            const feedbackBox = document.getElementById('feedback-explanation');
+            
+            if (!selectedOption) {
+                // Se nada for selecionado
+                feedbackBox.style.display = 'block';
+                feedbackBox.innerHTML = '<p class="text-red-400 font-bold">Atenção, Escudeiro! Você deve selecionar uma opção antes de responder.</p>';
+                return;
+            }
+
+            answered = true;
+            submitButton.style.display = 'none';
+            nextButton.style.display = 'block';
+
+            const isCorrect = selectedOption.value === data.answer;
+            const allLabels = optionsContainer.querySelectorAll('.option-label');
+
+            let feedbackMessage = '';
+            let borderColor = '';
+
+            // 1. Marca visualmente as opções
+            allLabels.forEach(label => {
+                const input = label.querySelector('input');
+                input.disabled = true; // Desabilita todos os botões após a resposta
+
+                // Marca a resposta correta em verde
+                if (input.value === data.answer) {
+                    label.classList.add('bg-green-800/50', 'border-green-500');
+                }
+                // Marca a resposta errada do usuário em vermelho
+                else if (input.checked) {
+                    label.classList.add('bg-red-800/50', 'border-red-500');
+                }
+            });
+
+            // 2. Define a mensagem e atualiza a pontuação
+            if (isCorrect) {
+                totalScore++;
+                feedbackMessage = 'Resposta Correta! Você ganhou o favor da Cidadela.';
+                borderColor = 'border-green-500';
+            } else {
+                feedbackMessage = 'Resposta Incorreta. Revise o Pergaminho antes da próxima rodada.';
+                borderColor = 'border-red-500';
+            }
+
+            // 3. Exibe o feedback e a explicação
+            feedbackBox.style.display = 'block';
+            feedbackBox.className = `mt-4 p-4 rounded-lg explanation-box border-l-4 ${borderColor}`;
+            feedbackBox.innerHTML = `
+                <p class="font-bold mb-2 ${isCorrect ? 'text-green-400' : 'text-red-400'}">${feedbackMessage}</p>
+                <p class="mb-2 text-yellow-400">Resposta Correta: ${data.answer}</p>
+                <p class="text-sm text-gray-300"><strong>Explicação:</strong> ${data.explanation}</p>
+            `;
+
+            // Se for a última pergunta, muda o texto do botão
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextButton.textContent = "Ver Resultado Final";
+            }
+        }
+
+        function goToNextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            quizArea.innerHTML = `
+                <h3 class="text-3xl font-bold text-center mb-4 text-yellow-500">Resultado Final do Teste</h3>
+                <p class="text-xl text-center mb-6">Você acertou <strong class="text-green-400">${totalScore}</strong> de <strong class="text-white">${quizData.length}</strong> questões.</p>
+                
+                <div class="p-4 rounded-lg ${totalScore >= 7 ? 'bg-green-900/40 border border-green-700' : 'bg-red-900/40 border border-red-700'}">
+                    <p class="font-bold text-2xl text-center mb-2">
+                        ${totalScore >= 9 ? 'Lorde Mestre da Lógica!' : totalScore >= 7 ? 'Mestre da Cidadela!' : 'Ainda um Escudeiro Aprendiz.'}
+                    </p>
+                    <p class="text-sm text-center">
+                        ${totalScore >= 7 ? 'Seu domínio sobre os conceitos de software é digno de honra. Avance para a próxima Guerra!' : 'Você precisa revisar alguns pergaminhos. Retorne ao menu e estude mais!'}
+                    </p>
+                </div>
+                
+                <p class="text-sm italic mt-6 text-gray-400">Clique em 'Voltar ao Menu Principal' para retornar à sala de aula.</p>
+            `;
+            
+            // Esconde os botões de navegação do quiz
+            nextButton.style.display = 'none';
+            submitButton.style.display = 'none';
+            // Garante que o botão de retorno esteja visível
+            returnButton.style.display = 'block';
+        }
+
+        // --- Inicialização ---
+        window.onload = () => {
+            if (quizData.length > 0) {
+                displayQuestion(currentQuestionIndex);
+            } else {
+                quizArea.innerHTML = '<p class="text-center text-red-500 mt-20">Erro: Nenhuma pergunta encontrada.</p>';
+            }
+        };
+    </script>
+
+</body>
+</html>

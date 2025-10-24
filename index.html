@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal: O Trono de Ferro do Código</title>
+    <!-- Carrega Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte para um toque medieval/épico */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600&display=swap');
+        
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        :root {
+            --iron-dark: #1A1A1A;
+            --royal-gold: #D4AF37;
+            --house-red: #8B0000;
+            --stone-grey: #363636;
+        }
+
+        body {
+            background-color: var(--iron-dark);
+            color: #EFEFEF;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231A1A1A"/><path d="M50 0L60 10L50 20L40 10Z" fill="%23363636" opacity="0.1"/><path d="M0 50L10 60L20 50L10 40Z" fill="%23363636" opacity="0.1"/></svg>');
+            background-size: 50px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-menu-card {
+            background-color: var(--stone-grey);
+            border: 5px solid var(--royal-gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .menu-title {
+            color: var(--royal-gold);
+            text-shadow: 2px 2px 4px #000;
+            border-bottom: 3px solid var(--house-red);
+            padding-bottom: 1rem;
+        }
+
+        .menu-link {
+            background-color: var(--house-red);
+            color: white;
+            border: 2px solid var(--royal-gold);
+            transition: all 0.2s;
+            box-shadow: 0 4px var(--iron-dark);
+            font-size: 1.2rem;
+        }
+
+        .menu-link:hover {  
+            background-color: #A00000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px var(--iron-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-menu-card p-8 md:p-12 rounded-xl w-full max-w-lg text-center">
+        
+        <h1 class="text-4xl md:text-6xl font-cinzel font-black menu-title uppercase mb-8">
+            O Trono de Ferro do Código
+        </h1>
+        <p class="text-lg mb-10 text-gray-300">
+            Bem-vindo ao reino digital de Westeros. Escolha sua missão para dominar os conceitos de software.
+        </p>
+
+        <div class="space-y-6">
+            
+            <a href="conteudo.html" class="menu-link block px-6 py-4 rounded-lg font-cinzel font-bold">
+                📖 1. Desvendar o Códice de Essênia (Conceitos)
+            </a>
+
+            <a href="jogo.html" class="menu-link block px-6 py-4 rounded-lg font-cinzel font-bold">
+                ⚔️ 2. A Forja do Mestre - Jogo de Conceitos de Software
+            </a>
+
+            <a href="quiz.html" class="menu-link block px-6 py-4 rounded-lg font-cinzel font-bold opacity-70 cursor-not-allowed">
+                👑 3. O Grande Teste da Cidadela - Quiz de Software
+            </a>
+
+        </div>
+
+        <footer class="mt-8 pt-4 border-t border-gray-600">
+            <p class="text-sm text-gray-400 font-cinzel">
+                "O código é longo e cheio de erros."
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
